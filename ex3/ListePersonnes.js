@@ -25,7 +25,7 @@ var ListePersonnes = /** @class */ (function () {
     };
     //3
     ListePersonnes.prototype.findByNom = function (nom) {
-        return this._personnes.find(function (personne) { return personne.nom === nom; });
+        return this._personnes.find(function (personne) { return personne.nom === nom; }) || null;
     };
     //4
     ListePersonnes.prototype.findByCodePostal = function (codePostal) {
@@ -35,9 +35,9 @@ var ListePersonnes = /** @class */ (function () {
     };
     //5
     ListePersonnes.prototype.countPersonneVille = function (ville) {
-        return this._personnes.reduce(function (count, personne) {
-            return count + personne.adresses.filter(function (adresse) { return adresse.ville === ville; }).length;
-        }, 0);
+        return this._personnes.filter(function (personne) {
+            return personne.adresses.some(function (adresse) { return adresse.ville === ville; });
+        }).length;
     };
     //6
     ListePersonnes.prototype.editPersonneNom = function (oldNom, newNom) {
@@ -47,7 +47,7 @@ var ListePersonnes = /** @class */ (function () {
             }
         });
     };
-    //7 modification la ville d'une personne
+    //7 modifier la ville d'une personne
     ListePersonnes.prototype.editPersonneVille = function (nom, newVille) {
         this._personnes.forEach(function (personne) {
             if (personne.nom === nom) {

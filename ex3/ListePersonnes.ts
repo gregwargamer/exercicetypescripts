@@ -21,8 +21,8 @@ export class ListePersonnes {
         });
     }
     //3
-    public findByNom (nom: string): Personne | undefined {
-        return this._personnes.find(personne => personne.nom === nom);
+    public findByNom (nom: string): Personne | null {
+        return this._personnes.find(personne => personne.nom === nom) || null;
     }
     //4
     public findByCodePostal (codePostal: string): boolean {
@@ -32,9 +32,9 @@ export class ListePersonnes {
     }
     //5
     public countPersonneVille(ville: string): number {
-        return this._personnes.reduce((count, personne) => {
-            return count + personne.adresses.filter(adresse => adresse.ville === ville).length;
-        }, 0);
+        return this._personnes.filter(personne => 
+            personne.adresses.some(adresse => adresse.ville === ville)
+        ).length;
     }
     //6
     public editPersonneNom(oldNom: string, newNom: string): void {
